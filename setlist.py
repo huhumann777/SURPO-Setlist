@@ -3,4 +3,4 @@ def total(tracks):
 
 
 if __name__ == "__main__":
-    print(total([120, 185]))
+    print(total([120, 185, 90]))

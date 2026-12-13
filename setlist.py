@@ -3,4 +3,5 @@ def total(tracks):
 
 
 if __name__ == "__main__":
-    print(total([30, 120, 190, 90]))
+    seconds = total([30, 120, 190, 90])
+    print(f"{seconds // 60}:{seconds % 60:02d}")

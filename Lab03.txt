@@ -1,0 +1,74 @@
+[setlist] $ git switch master
+Switched to branch 'master'
+[exit 0]
+
+[setlist] $ git merge --ff-only concert
+Updating ab45aa1..95de956
+Fast-forward
+ setlist.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[exit 0]
+
+[setlist] $ git merge intro
+Auto-merging setlist.py
+CONFLICT (content): Merge conflict in setlist.py
+Automatic merge failed; fix conflicts and then commit the result.
+[exit 1]
+
+[setlist] $ git status --short
+UU setlist.py
+[exit 0]
+
+[setlist] $ cat setlist.py
+def total(tracks):
+    return sum(tracks)
+
+
+if __name__ == "__main__":
+<<<<<<< HEAD
+    print(total([120, 185, 90]))
+=======
+    print(total([30, 120, 185]))
+>>>>>>> intro
+[exit 0]
+
+[setlist] $ printf %s 'def total(tracks):
+    return sum(tracks)
+
+
+if __name__ == "__main__":
+    print(total([30, 120, 185, 90]))
+' > setlist.py
+[exit 0]
+
+[setlist] $ git add setlist.py
+[exit 0]
+
+[setlist] $ git diff --cached --check
+[exit 0]
+
+[setlist] $ python3 setlist.py
+425
+[exit 0]
+
+[setlist] $ git commit -m "Объединить вступление и финал"
+[master fddfb24] Объединить вступление и финал
+[exit 0]
+
+[setlist] $ git log -1 --format="%h %p %s"
+fddfb24 95de956 97495f2 Объединить вступление и финал
+[exit 0]
+
+[setlist] $ git status --short --branch
+## master
+[exit 0]
+
+[setlist] $ git rev-parse --short HEAD
+fddfb24
+[exit 0]
+
+[setlist] $ git tag lab3
+[exit 0]
+
+[setlist] $ git status --porcelain
+[exit 0]

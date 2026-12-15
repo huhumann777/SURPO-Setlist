@@ -1,0 +1,102 @@
+[.] $ git --version
+git version 2.50.1 (Apple Git-155)
+[exit 0]
+
+[.] $ git init -b master setlist
+Initialized empty Git repository in <проект>/setlist/.git/
+[exit 0]
+
+[setlist] $ git config --local user.name 'Дмитриева Карина Александровна'
+[exit 0]
+
+[setlist] $ git config --local user.email karina.251-335@example.invalid
+[exit 0]
+
+[setlist] $ git config --local --get user.name
+Дмитриева Карина Александровна
+[exit 0]
+
+[setlist] $ git config --local --get user.email
+karina.251-335@example.invalid
+[exit 0]
+
+[setlist] $ printf %s '# Setlist
+
+Расчёт длительности концертной программы.
+' > README.md
+[exit 0]
+
+[setlist] $ printf %s '__pycache__/
+*.pyc
+' > .gitignore
+[exit 0]
+
+[setlist] $ git status --short
+?? .gitignore
+?? README.md
+[exit 0]
+
+[setlist] $ git add README.md .gitignore
+[exit 0]
+
+[setlist] $ git diff --cached --stat
+ .gitignore | 2 ++
+ README.md  | 3 +++
+ 2 files changed, 5 insertions(+)
+[exit 0]
+
+[setlist] $ git commit -m "Создать описание Setlist"
+[master (root-commit) 4c62545] Создать описание Setlist
+ 2 files changed, 5 insertions(+)
+ create mode 100644 .gitignore
+ create mode 100644 README.md
+[exit 0]
+
+[setlist] $ git rev-parse --short HEAD
+4c62545
+[exit 0]
+
+[setlist] $ git tag start
+[exit 0]
+
+[setlist] $ printf %s 'def total(tracks):
+    return sum(tracks)
+
+
+if __name__ == "__main__":
+    print(total([120, 185]))
+' > setlist.py
+[exit 0]
+
+[setlist] $ git add -A
+[exit 0]
+
+[setlist] $ git commit -m 'Сложить длительности треков'
+[master ab45aa1] Сложить длительности треков
+ 1 file changed, 6 insertions(+)
+ create mode 100644 setlist.py
+[exit 0]
+
+[setlist] $ python3 setlist.py
+305
+[exit 0]
+
+[setlist] $ git log --oneline
+ab45aa1 Сложить длительности треков
+4c62545 Создать описание Setlist
+[exit 0]
+
+[setlist] $ git status
+On branch master
+nothing to commit, working tree clean
+[exit 0]
+
+[setlist] $ git rev-parse --short HEAD
+ab45aa1
+[exit 0]
+
+[setlist] $ git tag lab1
+[exit 0]
+
+[setlist] $ git status --porcelain
+[exit 0]

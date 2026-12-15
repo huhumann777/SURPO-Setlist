@@ -1,0 +1,163 @@
+[setlist] $ git switch -c display
+Switched to a new branch 'display'
+[exit 0]
+
+[setlist] $ printf %s 'def total(tracks):
+    return sum(tracks)
+
+
+if __name__ == "__main__":
+    seconds = total([30, 120, 185, 90])
+    print(f"{seconds // 60}:{seconds % 60:02d}")
+' > setlist.py
+[exit 0]
+
+[setlist] $ git add -A
+[exit 0]
+
+[setlist] $ git commit -m 'Вывести время в минутах и секундах'
+[display 3058575] Вывести время в минутах и секундах
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+[exit 0]
+
+[setlist] $ python3 setlist.py
+7:05
+[exit 0]
+
+[setlist] $ git rev-parse --short HEAD
+3058575
+[exit 0]
+
+[setlist] $ git tag before-rebase
+[exit 0]
+
+[setlist] $ git switch master
+Switched to branch 'master'
+[exit 0]
+
+[setlist] $ printf %s 'def total(tracks):
+    return sum(tracks)
+
+
+if __name__ == "__main__":
+    print(total([30, 120, 190, 90]))
+' > setlist.py
+[exit 0]
+
+[setlist] $ git add -A
+[exit 0]
+
+[setlist] $ git commit -m 'Уточнить длительность третьего трека'
+[master d69c7ba] Уточнить длительность третьего трека
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[exit 0]
+
+[setlist] $ git rev-parse --short HEAD
+d69c7ba
+[exit 0]
+
+[setlist] $ git tag new-base
+[exit 0]
+
+[setlist] $ git switch display
+Switched to branch 'display'
+[exit 0]
+
+[setlist] $ git log --graph --oneline master display -3
+* d69c7ba Уточнить длительность третьего трека
+| * 3058575 Вывести время в минутах и секундах
+|/  
+*   fddfb24 Объединить вступление и финал
+|\
+[exit 0]
+
+[setlist] $ git rebase master
+Rebasing (1/1)
+Auto-merging setlist.py
+CONFLICT (content): Merge conflict in setlist.py
+error: could not apply 3058575... Вывести время в минутах и секундах
+hint: Resolve all conflicts manually, mark them as resolved with
+hint: "git add/rm <conflicted_files>", then run "git rebase --continue".
+hint: You can instead skip this commit: run "git rebase --skip".
+hint: To abort and get back to the state before "git rebase", run "git rebase --abort".
+hint: Disable this message with "git config set advice.mergeConflict false"
+Could not apply 3058575... # Вывести время в минутах и секундах
+[exit 1]
+
+[setlist] $ git status --short
+UU setlist.py
+[exit 0]
+
+[setlist] $ tail -n 7 setlist.py
+if __name__ == "__main__":
+<<<<<<< HEAD
+    print(total([30, 120, 190, 90]))
+=======
+    seconds = total([30, 120, 185, 90])
+    print(f"{seconds // 60}:{seconds % 60:02d}")
+>>>>>>> 3058575 (Вывести время в минутах и секундах)
+[exit 0]
+
+[setlist] $ printf %s 'def total(tracks):
+    return sum(tracks)
+
+
+if __name__ == "__main__":
+    seconds = total([30, 120, 190, 90])
+    print(f"{seconds // 60}:{seconds % 60:02d}")
+' > setlist.py
+[exit 0]
+
+[setlist] $ git add setlist.py
+[exit 0]
+
+[setlist] $ git rebase --continue
+[detached HEAD 40338eb] Вывести время в минутах и секундах
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+Successfully rebased and updated refs/heads/display.
+[exit 0]
+
+[setlist] $ git log --oneline -3
+40338eb Вывести время в минутах и секундах
+d69c7ba Уточнить длительность третьего трека
+fddfb24 Объединить вступление и финал
+[exit 0]
+
+[setlist] $ python3 setlist.py
+7:10
+[exit 0]
+
+[setlist] $ git switch master
+Switched to branch 'master'
+[exit 0]
+
+[setlist] $ git merge --ff-only display
+Updating d69c7ba..40338eb
+Fast-forward
+ setlist.py | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+[exit 0]
+
+[setlist] $ git diff before-rebase HEAD -- setlist.py
+diff --git a/setlist.py b/setlist.py
+index eee0cbe..d263829 100644
+--- a/setlist.py
++++ b/setlist.py
+@@ -3,5 +3,5 @@ def total(tracks):
+ 
+ 
+ if __name__ == "__main__":
+-    seconds = total([30, 120, 185, 90])
++    seconds = total([30, 120, 190, 90])
+     print(f"{seconds // 60}:{seconds % 60:02d}")
+[exit 0]
+
+[setlist] $ git rev-parse --short HEAD
+40338eb
+[exit 0]
+
+[setlist] $ git tag lab4
+[exit 0]
+
+[setlist] $ git status --porcelain
+[exit 0]

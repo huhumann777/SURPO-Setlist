@@ -1,0 +1,98 @@
+[setlist] $ git switch -c concert
+Switched to a new branch 'concert'
+[exit 0]
+
+[setlist] $ printf %s 'def total(tracks):
+    return sum(tracks)
+
+
+if __name__ == "__main__":
+    print(total([120, 185, 90]))
+' > setlist.py
+[exit 0]
+
+[setlist] $ git add -A
+[exit 0]
+
+[setlist] $ git commit -m 'Добавить финал на 90 секунд'
+[concert 95de956] Добавить финал на 90 секунд
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[exit 0]
+
+[setlist] $ python3 setlist.py
+395
+[exit 0]
+
+[setlist] $ git switch master
+Switched to branch 'master'
+[exit 0]
+
+[setlist] $ python3 setlist.py
+305
+[exit 0]
+
+[setlist] $ git switch -c intro
+Switched to a new branch 'intro'
+[exit 0]
+
+[setlist] $ printf %s 'def total(tracks):
+    return sum(tracks)
+
+
+if __name__ == "__main__":
+    print(total([30, 120, 185]))
+' > setlist.py
+[exit 0]
+
+[setlist] $ git add -A
+[exit 0]
+
+[setlist] $ git commit -m 'Добавить вступление на 30 секунд'
+[intro 97495f2] Добавить вступление на 30 секунд
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[exit 0]
+
+[setlist] $ python3 setlist.py
+335
+[exit 0]
+
+[setlist] $ git branch -v
+  concert 95de956 Добавить финал на 90 секунд
+* intro   97495f2 Добавить вступление на 30 секунд
+  master  ab45aa1 Сложить длительности треков
+[exit 0]
+
+[setlist] $ git log --graph --oneline --all --no-decorate
+* 97495f2 Добавить вступление на 30 секунд
+| * 95de956 Добавить финал на 90 секунд
+|/  
+* ab45aa1 Сложить длительности треков
+* 4c62545 Создать описание Setlist
+[exit 0]
+
+[setlist] $ git diff concert intro -- setlist.py
+diff --git a/setlist.py b/setlist.py
+index 0bb481b..048873f 100644
+--- a/setlist.py
++++ b/setlist.py
+@@ -3,4 +3,4 @@ def total(tracks):
+ 
+ 
+ if __name__ == "__main__":
+-    print(total([120, 185, 90]))
++    print(total([30, 120, 185]))
+[exit 0]
+
+[setlist] $ git merge-base concert intro
+ab45aa1f7594ec9ed001a675434c143799c52308
+[exit 0]
+
+[setlist] $ git rev-parse --short HEAD
+97495f2
+[exit 0]
+
+[setlist] $ git tag lab2
+[exit 0]
+
+[setlist] $ git status --porcelain
+[exit 0]

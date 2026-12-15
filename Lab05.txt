@@ -1,0 +1,321 @@
+[setlist] $ printf %s 'from setlist import total
+
+cases = [([30, 120, 190, 90], 430), ([], 0), ([45], 45)]
+for tracks, expected in cases:
+    actual = total(tracks)
+    print(f"{tracks}: {actual} / {expected}")
+    if actual != expected:
+        raise SystemExit(1)
+print("OK")
+' > check.py
+[exit 0]
+
+[setlist] $ git add -A
+[exit 0]
+
+[setlist] $ git commit -m 'Проверить программу, пустой список и один трек'
+[master b7d7312] Проверить программу, пустой список и один трек
+ 1 file changed, 9 insertions(+)
+ create mode 100644 check.py
+[exit 0]
+
+[setlist] $ python3 check.py
+[30, 120, 190, 90]: 430 / 430
+[]: 0 / 0
+[45]: 45 / 45
+OK
+[exit 0]
+
+[setlist] $ git rev-parse --short HEAD
+b7d7312
+[exit 0]
+
+[setlist] $ git tag good
+[exit 0]
+
+[setlist] $ printf %s '30 120 190 90
+' > example.txt
+[exit 0]
+
+[setlist] $ git add -A
+[exit 0]
+
+[setlist] $ git commit -m 'Сохранить пример программы'
+[master a0e448e] Сохранить пример программы
+ 1 file changed, 1 insertion(+)
+ create mode 100644 example.txt
+[exit 0]
+
+[setlist] $ printf %s '# Setlist
+
+Запуск: python3 setlist.py
+' > README.md
+[exit 0]
+
+[setlist] $ git add -A
+[exit 0]
+
+[setlist] $ git commit -m 'Описать запуск'
+[master 0a6966d] Описать запуск
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[exit 0]
+
+[setlist] $ printf %s '30 120 190 90
+45
+' > example.txt
+[exit 0]
+
+[setlist] $ git add -A
+[exit 0]
+
+[setlist] $ git commit -m 'Добавить короткий пример'
+[master eb533b9] Добавить короткий пример
+ 1 file changed, 1 insertion(+)
+[exit 0]
+
+[setlist] $ printf %s 'def total(tracks):
+    return sum(tracks[:-1])
+
+
+if __name__ == "__main__":
+    seconds = total([30, 120, 190, 90])
+    print(f"{seconds // 60}:{seconds % 60:02d}")
+' > setlist.py
+[exit 0]
+
+[setlist] $ git add -A
+[exit 0]
+
+[setlist] $ git commit -m 'Изменить границу суммирования'
+[master 086ef72] Изменить границу суммирования
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[exit 0]
+
+[setlist] $ git rev-parse --short HEAD
+086ef72
+[exit 0]
+
+[setlist] $ git tag defect
+[exit 0]
+
+[setlist] $ printf %s 'Время треков задаётся в секундах.
+' > NOTES.md
+[exit 0]
+
+[setlist] $ git add -A
+[exit 0]
+
+[setlist] $ git commit -m 'Указать единицы времени'
+[master 3281e73] Указать единицы времени
+ 1 file changed, 1 insertion(+)
+ create mode 100644 NOTES.md
+[exit 0]
+
+[setlist] $ printf %s '30 120 190 90
+45
+60 60
+' > example.txt
+[exit 0]
+
+[setlist] $ git add -A
+[exit 0]
+
+[setlist] $ git commit -m 'Добавить пример из двух треков'
+[master bc11ebf] Добавить пример из двух треков
+ 1 file changed, 1 insertion(+)
+[exit 0]
+
+[setlist] $ printf %s '# Setlist
+
+Запуск: python3 setlist.py
+Проверка: python3 check.py
+' > README.md
+[exit 0]
+
+[setlist] $ git add -A
+[exit 0]
+
+[setlist] $ git commit -m 'Описать проверку'
+[master 9820306] Описать проверку
+ 1 file changed, 1 insertion(+)
+[exit 0]
+
+[setlist] $ printf %s 'Время треков задаётся в секундах.
+Формат вывода — минуты и секунды.
+' > NOTES.md
+[exit 0]
+
+[setlist] $ git add -A
+[exit 0]
+
+[setlist] $ git commit -m 'Уточнить формат вывода'
+[master ddd1dcf] Уточнить формат вывода
+ 1 file changed, 1 insertion(+)
+[exit 0]
+
+[setlist] $ git rev-parse --short HEAD
+ddd1dcf
+[exit 0]
+
+[setlist] $ git tag bad
+[exit 0]
+
+[setlist] $ python3 check.py
+[30, 120, 190, 90]: 340 / 430
+[exit 1]
+
+[setlist] $ git rev-list --count good..bad
+8
+[exit 0]
+
+[setlist] $ git bisect start bad good
+Bisecting: 3 revisions left to test after this (roughly 2 steps)
+[086ef723ca6758d4d2aef30e070d08377de6e5d7] Изменить границу суммирования
+[exit 0]
+
+[setlist] $ git bisect run python3 check.py
+running 'python3' 'check.py'
+[30, 120, 190, 90]: 340 / 430
+Bisecting: 1 revision left to test after this (roughly 1 step)
+[0a6966d7f0207c76c6443053889b259dbaebc883] Описать запуск
+running 'python3' 'check.py'
+[30, 120, 190, 90]: 430 / 430
+[]: 0 / 0
+[45]: 45 / 45
+OK
+Bisecting: 0 revisions left to test after this (roughly 0 steps)
+[eb533b9cd065693b40ef759d83c9f1f90a6c9b10] Добавить короткий пример
+running 'python3' 'check.py'
+[30, 120, 190, 90]: 430 / 430
+[]: 0 / 0
+[45]: 45 / 45
+OK
+086ef723ca6758d4d2aef30e070d08377de6e5d7 is the first bad commit
+commit 086ef723ca6758d4d2aef30e070d08377de6e5d7
+Author: Дмитриева Карина Александровна <karina.251-335@example.invalid>
+Date:   Sun Dec 13 19:15:55 2026 +0300
+
+    Изменить границу суммирования
+
+ setlist.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+bisect found first bad commit
+[exit 0]
+
+[setlist] $ git bisect log
+# bad: [ddd1dcf574ee36f6f48493390aa097a8b8627b4a] Уточнить формат вывода
+# good: [b7d7312fa2db7aaf5bf3f458fd6b05e1e045ee08] Проверить программу, пустой список и один трек
+git bisect start 'bad' 'good'
+# bad: [086ef723ca6758d4d2aef30e070d08377de6e5d7] Изменить границу суммирования
+git bisect bad 086ef723ca6758d4d2aef30e070d08377de6e5d7
+# good: [0a6966d7f0207c76c6443053889b259dbaebc883] Описать запуск
+git bisect good 0a6966d7f0207c76c6443053889b259dbaebc883
+# good: [eb533b9cd065693b40ef759d83c9f1f90a6c9b10] Добавить короткий пример
+git bisect good eb533b9cd065693b40ef759d83c9f1f90a6c9b10
+# first bad commit: [086ef723ca6758d4d2aef30e070d08377de6e5d7] Изменить границу суммирования
+[exit 0]
+
+[setlist] $ git bisect reset
+Previous HEAD position was eb533b9 Добавить короткий пример
+Switched to branch 'master'
+[exit 0]
+
+[setlist] $ git show --format=oneline --abbrev-commit -U1 defect -- setlist.py
+086ef72 Изменить границу суммирования
+diff --git a/setlist.py b/setlist.py
+index d263829..83b348c 100644
+--- a/setlist.py
++++ b/setlist.py
+@@ -1,3 +1,3 @@
+ def total(tracks):
+-    return sum(tracks)
++    return sum(tracks[:-1])
+[exit 0]
+
+[setlist] $ git switch -c repair
+Switched to a new branch 'repair'
+[exit 0]
+
+[setlist] $ printf %s 'def total(tracks):
+    return sum(tracks)
+
+
+if __name__ == "__main__":
+    seconds = total([30, 120, 190, 90])
+    print(f"{seconds // 60}:{seconds % 60:02d}")
+' > setlist.py
+[exit 0]
+
+[setlist] $ git add -A
+[exit 0]
+
+[setlist] $ git commit -m 'Вернуть последний трек в сумму'
+[repair 5976ff6] Вернуть последний трек в сумму
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[exit 0]
+
+[setlist] $ git rev-parse --short HEAD
+5976ff6
+[exit 0]
+
+[setlist] $ git tag fix
+[exit 0]
+
+[setlist] $ python3 check.py
+[30, 120, 190, 90]: 430 / 430
+[]: 0 / 0
+[45]: 45 / 45
+OK
+[exit 0]
+
+[setlist] $ printf %s 'Проверять изменение длительности финала.
+' > dev.txt
+[exit 0]
+
+[setlist] $ git add -A
+[exit 0]
+
+[setlist] $ git commit -m 'Добавить заметку для разработки'
+[repair 395cba8] Добавить заметку для разработки
+ 1 file changed, 1 insertion(+)
+ create mode 100644 dev.txt
+[exit 0]
+
+[setlist] $ git switch master
+Switched to branch 'master'
+[exit 0]
+
+[setlist] $ git cherry-pick -x fix
+[master 0f55328] Вернуть последний трек в сумму
+ Date: Sun Dec 13 19:15:56 2026 +0300
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[exit 0]
+
+[setlist] $ git diff --name-only bad HEAD
+setlist.py
+[exit 0]
+
+[setlist] $ python3 check.py
+[30, 120, 190, 90]: 430 / 430
+[]: 0 / 0
+[45]: 45 / 45
+OK
+[exit 0]
+
+[setlist] $ git log -1 --oneline
+0f55328 Вернуть последний трек в сумму
+[exit 0]
+
+[setlist] $ git diff --name-only master repair
+dev.txt
+[exit 0]
+
+[setlist] $ git rev-parse --short HEAD
+0f55328
+[exit 0]
+
+[setlist] $ git tag lab5
+[exit 0]
+
+[setlist] $ git status --porcelain
+[exit 0]

@@ -1,0 +1,220 @@
+[.] $ git init --bare -b master upstream.git
+Initialized empty Git repository in <проект>/upstream.git/
+[exit 0]
+
+[setlist] $ git remote add origin ../upstream.git
+[exit 0]
+
+[setlist] $ git push -u origin master
+To ../upstream.git
+ * [new branch]      master -> master
+branch 'master' set up to track 'origin/master'.
+[exit 0]
+
+[.] $ git clone --bare --no-local upstream.git fork.git
+Cloning into bare repository 'fork.git'...
+[exit 0]
+
+[.] $ git clone --no-local fork.git contributor
+Cloning into 'contributor'...
+[exit 0]
+
+[contributor] $ git config --local user.name 'Учебный участник'
+[exit 0]
+
+[contributor] $ git config --local user.email contributor@example.invalid
+[exit 0]
+
+[contributor] $ git remote set-url origin ../fork.git
+[exit 0]
+
+[contributor] $ git remote add upstream ../upstream.git
+[exit 0]
+
+[contributor] $ git remote -v
+origin	../fork.git (fetch)
+origin	../fork.git (push)
+upstream	../upstream.git (fetch)
+upstream	../upstream.git (push)
+[exit 0]
+
+[contributor] $ git switch -c test-minute
+Switched to a new branch 'test-minute'
+[exit 0]
+
+[contributor] $ printf %s 'from setlist import total
+
+cases = [([30, 120, 190, 90], 430), ([], 0), ([45], 45), ([59, 1], 60)]
+for tracks, expected in cases:
+    actual = total(tracks)
+    print(f"{tracks}: {actual} / {expected}")
+    if actual != expected:
+        raise SystemExit(1)
+print("OK")
+' > check.py
+[exit 0]
+
+[contributor] $ git add -A
+[exit 0]
+
+[contributor] $ git commit -m 'Проверить переход через минуту'
+[test-minute de30b89] Проверить переход через минуту
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[exit 0]
+
+[contributor] $ git rev-parse --short HEAD
+de30b89
+[exit 0]
+
+[contributor] $ git tag proposal
+[exit 0]
+
+[contributor] $ python3 check.py
+[30, 120, 190, 90]: 430 / 430
+[]: 0 / 0
+[45]: 45 / 45
+[59, 1]: 60 / 60
+OK
+[exit 0]
+
+[contributor] $ git push -u origin test-minute
+To ../fork.git
+ * [new branch]      test-minute -> test-minute
+branch 'test-minute' set up to track 'origin/test-minute'.
+[exit 0]
+
+[contributor] $ git request-pull master ../fork.git test-minute
+The following changes since commit 0f5532865bb1478e7e83fd5b85504d1fe36e5f51:
+
+  Вернуть последний трек в сумму (2026-12-13 19:15:56 +0300)
+
+are available in the Git repository at:
+
+  ../fork.git test-minute
+
+for you to fetch changes up to de30b89317fa253d8fc9add7a35ae93934d24bf1:
+
+  Проверить переход через минуту (2026-12-13 19:15:58 +0300)
+
+----------------------------------------------------------------
+Учебный участник (1):
+      Проверить переход через минуту
+
+ check.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[exit 0]
+
+[setlist] $ git remote add contributor ../fork.git
+[exit 0]
+
+[setlist] $ git fetch contributor test-minute
+From ../fork
+ * branch            test-minute -> FETCH_HEAD
+ * [new branch]      test-minute -> contributor/test-minute
+[exit 0]
+
+[setlist] $ git diff --stat master...contributor/test-minute
+ check.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[exit 0]
+
+[setlist] $ git diff -U0 master...contributor/test-minute
+diff --git a/check.py b/check.py
+index fcadf97..34d35a5 100644
+--- a/check.py
++++ b/check.py
+@@ -3 +3 @@ from setlist import total
+-cases = [([30, 120, 190, 90], 430), ([], 0), ([45], 45)]
++cases = [([30, 120, 190, 90], 430), ([], 0), ([45], 45), ([59, 1], 60)]
+[exit 0]
+
+[setlist] $ git switch --detach contributor/test-minute
+HEAD is now at de30b89 Проверить переход через минуту
+[exit 0]
+
+[setlist] $ python3 check.py
+[30, 120, 190, 90]: 430 / 430
+[]: 0 / 0
+[45]: 45 / 45
+[59, 1]: 60 / 60
+OK
+[exit 0]
+
+[setlist] $ git switch master
+Previous HEAD position was de30b89 Проверить переход через минуту
+Switched to branch 'master'
+Your branch is up to date with 'origin/master'.
+[exit 0]
+
+[setlist] $ git merge --no-ff contributor/test-minute -m "Принять проверку минуты"
+Merge made by the 'ort' strategy.
+ check.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[exit 0]
+
+[setlist] $ git push origin master
+To ../upstream.git
+   0f55328..0c7ef02  master -> master
+[exit 0]
+
+[setlist] $ git log -1 --format="%h %p %s"
+0c7ef02 0f55328 de30b89 Принять проверку минуты
+[exit 0]
+
+[setlist] $ git rev-parse --short HEAD
+0c7ef02
+[exit 0]
+
+[setlist] $ git tag accepted
+[exit 0]
+
+[setlist] $ git fetch contributor --tags
+From ../fork
+ * [new branch]      master     -> contributor/master
+[exit 0]
+
+[contributor] $ git switch master
+Switched to branch 'master'
+Your branch is up to date with 'origin/master'.
+[exit 0]
+
+[contributor] $ git pull --ff-only upstream master
+From ../upstream
+ * branch            master     -> FETCH_HEAD
+ * [new branch]      master     -> upstream/master
+Updating 0f55328..0c7ef02
+Fast-forward
+ check.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[exit 0]
+
+[contributor] $ git push origin master
+To ../fork.git
+   0f55328..0c7ef02  master -> master
+[exit 0]
+
+[contributor] $ git ls-remote origin refs/heads/master
+0c7ef02918190950dc9b4e5245e3013a293bae94	refs/heads/master
+[exit 0]
+
+[contributor] $ git ls-remote upstream refs/heads/master
+0c7ef02918190950dc9b4e5245e3013a293bae94	refs/heads/master
+[exit 0]
+
+[contributor] $ python3 check.py
+[30, 120, 190, 90]: 430 / 430
+[]: 0 / 0
+[45]: 45 / 45
+[59, 1]: 60 / 60
+OK
+[exit 0]
+
+[setlist] $ git rev-parse --short HEAD
+0c7ef02
+[exit 0]
+
+[setlist] $ git tag lab6
+[exit 0]
+
+[setlist] $ git status --porcelain
+[exit 0]

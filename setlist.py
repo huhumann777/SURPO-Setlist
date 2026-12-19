@@ -1,5 +1,5 @@
 def total(tracks):
-    return sum(tracks)
+    return sum(tracks[:-1])
 
 
 if __name__ == "__main__":

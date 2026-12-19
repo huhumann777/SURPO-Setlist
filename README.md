@@ -5,6 +5,35 @@
 
 Шесть лабораторных работ по дисциплине «Системы управления разработкой программного обеспечения». В учебном проекте Setlist программа на Python складывает длительности треков и выводит время концерта в минутах и секундах.
 
+## Исправленная история лабораторных работ
+
+Актуальные коммиты исправленного комплекта находятся в ветке [`revised/main`](https://github.com/huhumann777/SURPO-Setlist/tree/revised/main), [граф истории](https://github.com/huhumann777/SURPO-Setlist/commits/revised/main/). Старые ветки, метки и отчёты сохранены без перезаписи; приведённые ниже старые отчёты относятся к первоначальной версии.
+
+| ЛР | Тема | Актуальная метка | Коммит |
+|---|---|---|---|
+| 1 | Установка и первый коммит | `revised/lab1` | [`1b62c3e`](https://github.com/huhumann777/SURPO-Setlist/commit/1b62c3ec4190105c45a17199a4d2f42b67e5f222) |
+| 2 | Ветвление | `revised/lab2` | [`eb83a86`](https://github.com/huhumann777/SURPO-Setlist/commit/eb83a867a99f181f19490dd20e92adaa21b9a6b4) |
+| 3 | Слияние и разрешение конфликтов | `revised/lab3` | [`0ecc65c`](https://github.com/huhumann777/SURPO-Setlist/commit/0ecc65cf35d557f0709c757ba670bc7df3ee7e11) |
+| 4 | Перебазирование и продвинутое слияние | `revised/lab4` | [`6ad9085`](https://github.com/huhumann777/SURPO-Setlist/commit/6ad9085f942c805043cf6b41b8a2a0ce3473cb7e) |
+| 5 | Поиск ошибки и перенос исправления | `revised/lab5` | [`8f55914`](https://github.com/huhumann777/SURPO-Setlist/commit/8f559144dcf1b06b4495b55b3240c8e9ce71d709) |
+| 6 | Взаимодействие с удалёнными репозиториями | `revised/lab6` | [`6fbaa55`](https://github.com/huhumann777/SURPO-Setlist/commit/6fbaa5596a63b87701ab9078a59ea685ee4a24ef) |
+
+Новые ветки: `live-finale-90s`, `opening-jingle-30s`, `timecode-mmss`, `restore-last-track`, `minute-boundary-check`. Для исправленной версии метки `good`, `bad`, `defect` и другие имеют префикс `revised/`.
+
+Проверка исправленной версии после клонирования:
+
+```sh
+git switch --track origin/revised/main
+git log --graph --oneline --all
+python3 setlist.py
+python3 check.py
+git bisect start revised/bad revised/good
+git bisect run python3 check.py
+git bisect reset
+```
+
+## Первоначальная версия
+
 | № | Тема | Отчёт | Журнал Git | Метка |
 |---|---|---|---|---|
 | 1 | Установка и первый коммит | [PDF](Lab01.pdf) · [Word](Lab01.docx) | [Команды](Lab01.txt) | `lab1` |
